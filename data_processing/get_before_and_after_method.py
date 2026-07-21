@@ -12,8 +12,6 @@ def get_before_and_after_method(before_code:str,after_code:str,method_change:str
     method_change_data = []
     if method_change:
         method_change = json.loads(method_change)
-    else:
-        {}
 
     if method_change:
         for change_data in method_change:
@@ -21,9 +19,6 @@ def get_before_and_after_method(before_code:str,after_code:str,method_change:str
 
     added_lines = [int(added[0]) for added in diff.get("added",[])]
     deleted_lines = [int(deleted[0]) for deleted in diff.get("deleted",[])]
-
-    print(added_lines)
-    print(deleted_lines)
 
     before_methods = []
     after_methods = []
@@ -51,4 +46,4 @@ def get_before_and_after_method(before_code:str,after_code:str,method_change:str
         after_methods.append(get_changes_method(code=after_code,start_line=start_line,end_line=end_line))
 
 
-    return {"before_methods":"\n".join(before_methods) if before_methods else "","after_methods":"\n".join(after_methods) if after_methods else ""}
+    return {"before_methods":"\n".join(before_methods) if before_methods else before_code,"after_methods":"\n".join(after_methods) if after_methods else after_code}
