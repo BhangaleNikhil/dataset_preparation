@@ -1,3 +1,5 @@
 venv
 data/
 __pycache__/
+testing
+data_processing/archieve
